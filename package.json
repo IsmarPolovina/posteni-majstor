@@ -1,0 +1,46 @@
+{
+  "name": "posteni-majstor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,yellow \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch server/index.ts",
+    "dev:web": "vite client",
+    "phone": "vite client --host --port 5174 --strictPort",
+    "seed": "node server/scripts/seed.ts",
+    "tamper": "node server/scripts/tamper.ts",
+    "test": "node --test \"server/tests/*.test.ts\"",
+    "typecheck": "tsc -p server && tsc -p client",
+    "lint": "eslint .",
+    "build": "npm run typecheck && vite build client",
+    "start": "node server/index.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "express": "^5.3.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^6.4.6"
+  }
+}

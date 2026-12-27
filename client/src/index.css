@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-ink: #0b1a42;
+  --color-brand: #2149c1;
+  --color-brand-dark: #173593;
+  --color-brand-soft: #e8edfc;
+  --color-paper: #f4f6fc;
+  --color-signal: #ffc61a;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-slate-700;
+  }
+  h1, h2, h3 {
+    @apply text-ink font-extrabold text-balance;
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+  }
+  button, select, summary, input[type="checkbox"], input[type="radio"] {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+  :focus-visible {
+    @apply outline-brand outline-2 outline-offset-2;
+  }
+}
+
+@layer components {
+  .btn-primary, .btn-secondary, .btn-danger, .btn-signal {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-brand hover:bg-brand-dark text-white;
+  }
+  .btn-secondary {
+    @apply text-ink border-2 border-slate-200 bg-white hover:border-slate-400;
+  }
+  .btn-danger {
+    @apply border-2 border-red-200 bg-white text-red-700 hover:border-red-500;
+  }
+  .btn-signal {
+    @apply bg-signal text-ink hover:bg-amber-300;
+  }
+  .card, .card-link {
+    @apply rounded-2xl bg-white p-5 shadow-[0_1px_2px_rgb(11_26_66/0.08),0_6px_20px_rgb(11_26_66/0.05)] sm:p-6;
+  }
+  .card-link {
+    @apply hover:ring-brand block transition-shadow hover:ring-2;
+  }
+  .field {
+    @apply text-ink w-full rounded-xl border-2 border-slate-300 bg-white px-3.5 py-2.5;
+  }
+  .link {
+    @apply text-brand hover:text-brand-dark font-semibold underline underline-offset-2;
+  }
+  .page {
+    @apply mx-auto max-w-6xl px-4 py-10;
+  }
+
+  /* A paper receipt with a torn bottom edge. */
+  .receipt {
+    @apply bg-white px-5 pt-5 pb-8 tabular-nums;
+    --tooth: 7px;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+  }
+}
