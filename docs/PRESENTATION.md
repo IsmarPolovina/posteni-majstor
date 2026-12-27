@@ -147,6 +147,9 @@ Yes. It imports `shared/trust.ts`, the same file the server uses for real scores
 **Can it still be cheated?**
 Yes, by two friends with separate phones. We made it cost more and count less. Claiming it is impossible would be dishonest.
 
+**Can a fake handyman make fake customers look experienced?**
+Not from the same browser: `reputation.ts` only counts reviewed people who never shared a device with the reviewer. With another device or a private window it still works, but every fake customer needs two full jobs. Phone verification by SMS and finding groups that only review each other would be the next steps.
+
 ## Splitting the preparation
 
 Everyone must know the whole project, so explain these parts to each other:

@@ -71,6 +71,7 @@ Open http://localhost:5173. All demo accounts use the password `demo1234`:
 | Fake reviews | Only the two people in a closed job can review, once each | `server/routes/jobs.ts` |
 | Reviewing yourself | Accounts used from the same browser give a review with 0% weight | `shared/trust.ts` |
 | Many reviews from one friend | Each repeat counts less, single-contact reviewers count half | `shared/trust.ts` |
+| Making a reviewer look experienced with a fake second handyman | People reviewed from the same browser are not counted | `server/services/reputation.ts` |
 | One perfect review ranks first | Bayesian average | `shared/trust.ts` |
 | Revenge reviews | Reviews are hidden until both are written or 14 days pass | `server/services/reputation.ts` |
 | Vanishing with a deposit | The customer can report it and review anyway | `server/routes/jobs.ts` |

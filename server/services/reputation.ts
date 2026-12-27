@@ -41,7 +41,10 @@ export function getPublishedReviews(userId: number): Review[] {
               (SELECT COUNT(*) FROM reviews e WHERE e.author_id = r.author_id
                  AND e.subject_id = r.subject_id AND e.id < r.id) AS earlierReviews,
               (SELECT COUNT(DISTINCT d.subject_id) FROM reviews d
-                 WHERE d.author_id = r.author_id) AS peopleReviewed
+                 WHERE d.author_id = r.author_id
+                   -- A second account in the same browser is not another person.
+                   AND NOT EXISTS (SELECT 1 FROM devices x JOIN devices y ON x.device_id = y.device_id
+                                   WHERE x.user_id = d.author_id AND y.user_id = d.subject_id)) AS peopleReviewed
        FROM reviews r
        JOIN jobs j ON j.id = r.job_id
        JOIN offers o ON o.id = j.accepted_offer_id

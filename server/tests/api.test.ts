@@ -172,6 +172,31 @@ test('a handyman who reviews himself from a second account gains nothing', async
   assert.equal(reputation.score, null)
 })
 
+/** Plays a whole job where both sides give 5 stars. */
+async function finishJobWithReviews(customer: Person, handyman: Person) {
+  const jobId = await startJob(customer, handyman)
+  await customer.browser.post(`/jobs/${jobId}/complete`, { finalPrice: 100 })
+  for (const person of [customer, handyman]) {
+    assert.equal((await person.browser.post(`/jobs/${jobId}/reviews`, review(5))).status, 201)
+  }
+}
+
+test('a fake handyman in the same browser does not make a reviewer look experienced', async () => {
+  const customer = await register('customer')
+  const handyman = await register('handyman')
+  await finishJobWithReviews(customer, handyman)
+  const getWeight = async () => (await profile(handyman.id)).reviews[0].weight
+  assert.equal(await getWeight(), 0.5, 'has only reviewed one person')
+
+  const sameBrowser = new Browser()
+  sameBrowser.cookies.set('device', customer.browser.cookies.get('device')!)
+  await finishJobWithReviews(customer, await register('handyman', sameBrowser))
+  assert.equal(await getWeight(), 0.5, 'a person on the same device does not count')
+
+  await finishJobWithReviews(customer, await register('handyman'))
+  assert.equal(await getWeight(), 1, 'a person on another device counts')
+})
+
 test('customer can review a handyman who never showed up', async () => {
   const customer = await register('customer')
   const handyman = await register('handyman')
